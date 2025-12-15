@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  # MongoDB Database
+  mongodb:
+    image: mongo:6.0
+    container_name: complaint_mongodb
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: admin
+      MONGO_INITDB_ROOT_PASSWORD: password123
+    volumes:
+      - mongodb_data:/data/db
+    networks:
+      - complaint_network
+
+  # Backend API
+  backend:
+    build:
+      context: ./backend
+      dockerfile: ../Dockerfile.backend
+    container_name: complaint_backend
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      MONGODB_URL: mongodb://admin:password123@mongodb:27017
+      SECRET_KEY: your-secret-key-change-in-production
+      DEBUG: "True"
+    depends_on:
+      - mongodb
+    volumes:
+      - ./backend:/app
+      - ./backend/ml_models:/app/ml_models
+    networks:
+      - complaint_network
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+
+  # Frontend React App
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: ../Dockerfile.frontend
+    container_name: complaint_frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      REACT_APP_API_URL: http://localhost:8000/api/v1
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    networks:
+      - complaint_network
+    command: npm start
+
+  # Redis (Optional - for caching)
+  redis:
+    image: redis:7-alpine
+    container_name: complaint_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    networks:
+      - complaint_network
+
+networks:
+  complaint_network:
+    driver: bridge
+
+volumes:
+  mongodb_data:

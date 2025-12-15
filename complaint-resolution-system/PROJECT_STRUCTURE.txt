@@ -1,0 +1,69 @@
+complaint-resolution-system/
+│
+├── README.md                          # Complete project documentation
+├── QUICKSTART.md                      # 5-minute setup guide
+├── DEPLOYMENT.md                      # Production deployment guide
+├── docker-compose.yml                 # Docker orchestration
+├── Dockerfile.backend                 # Backend container
+├── Dockerfile.frontend                # Frontend container
+├── .gitignore                         # Git ignore rules
+│
+├── backend/                           # FastAPI Backend
+│   ├── main.py                        # Application entry point
+│   ├── requirements.txt               # Python dependencies
+│   ├── .env.example                   # Environment template
+│   │
+│   └── app/
+│       ├── core/
+│       │   └── config.py              # App configuration
+│       │
+│       ├── models/
+│       │   └── complaint.py           # Pydantic models
+│       │
+│       ├── api/
+│       │   └── routes/
+│       │       ├── complaints.py      # Complaint endpoints
+│       │       ├── analytics.py       # Analytics endpoints
+│       │       ├── auth.py            # Authentication
+│       │       ├── users.py           # User management
+│       │       └── departments.py     # Department management
+│       │
+│       ├── services/
+│       │   └── ml_service.py          # AI/ML Processing
+│       │
+│       └── database/
+│           └── mongodb.py             # Database connection
+│
+├── frontend/                          # React Frontend
+│   ├── package.json                   # Node dependencies
+│   ├── tailwind.config.js             # Tailwind CSS config
+│   │
+│   ├── public/
+│   │   └── index.html                 # HTML template
+│   │
+│   └── src/
+│       ├── index.js                   # React entry point
+│       ├── index.css                  # Global styles
+│       ├── App.jsx                    # Main App component
+│       │
+│       ├── pages/
+│       │   ├── Home.jsx               # Landing page
+│       │   ├── Login.jsx              # Login page
+│       │   ├── Register.jsx           # Registration
+│       │   ├── UserDashboard.jsx      # User portal
+│       │   └── AdminDashboard.jsx     # Admin portal
+│       │
+│       ├── components/
+│       │   └── user/
+│       │       ├── ComplaintForm.jsx  # Submit complaint
+│       │       └── ComplaintTracker.jsx # Track status
+│       │
+│       ├── services/
+│       │   └── api.js                 # API client
+│       │
+│       └── context/
+│           └── AuthContext.jsx        # Auth state management
+│
+└── ml_engine/                         # ML Training Scripts
+    └── train_classifier.py            # Train classification model
+
